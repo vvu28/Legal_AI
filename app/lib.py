@@ -12,9 +12,3 @@ output = llm(
 	echo=True
 )
 print(output)
-
-''' 
-llama-ccp-python
-uvicorn
-fastapi[standard]
-'''
