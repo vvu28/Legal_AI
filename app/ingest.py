@@ -1,5 +1,4 @@
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-# from langchain_huggingface import HuggingFaceEmbeddings
 from vectorstore import get_vectorstore
 from courtlistener import fetch_opinions
 

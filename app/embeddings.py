@@ -1,9 +1,15 @@
-from langchain_community.embeddings import HuggingFaceBgeEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
+from dotenv import load_dotenv
+import os
 
 def get_embeddings():
-    return HuggingFaceBgeEmbeddings(
+    load_dotenv()
+    HF_TOKEN = os.getenv("HF_TOKEN")
+    return HuggingFaceEmbeddings(
         model_name="BAAI/bge-small-en-v1.5",
-        model_kwargs={"device": "cpu"},
+        model_kwargs={
+            "device": "cpu",
+            "token": HF_TOKEN,
+            },
         encode_kwargs={"normalize_embeddings": True},
-        query_instruction="Represent this sentence for searching relevant passages: "
     )

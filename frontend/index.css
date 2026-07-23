@@ -1,0 +1,89 @@
+body {
+    height: 100vh;
+    margin: 0;
+    background: #D7D0C9;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.header {
+    width: 100%;
+    height: 90px;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    border-bottom: 5px solid #D48F31;
+}
+
+.title {
+    font-size: 140px;
+    margin-bottom: 30px;
+    color:#292626;
+}
+
+.inbox {
+    width: 60vw;
+    padding: 20px 30px;
+    border:3px solid #D48F31;
+    border-radius: 40px;
+    box-sizing: border-box;
+    font-size:20px;
+    resize: none;
+    max-height: 220px;
+}
+
+button{
+    border:none;
+}
+
+.header-button svg{
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+#filter-button{
+    margin-left:30px;
+    background-color:#D48F31;
+    border: 4px solid black;
+}
+
+#left-buttons{
+    display: flex;
+    margin-left:80vw;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+}
+
+.info-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+
+    z-index: 1000;
+}
