@@ -5,10 +5,10 @@ body {
 }
 
 main {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
 }
 
 .header {
@@ -20,7 +20,7 @@ main {
     align-items: center;
     font-size: 24px;
     font-weight: bold;
-    border-bottom: 5px solid #D48F31;
+    border-bottom: 2px solid #292626;
 }
 
 .title {
@@ -57,10 +57,33 @@ button{
     cursor: pointer;
 }
 
-#filter-button{
-    margin-left:30px;
-    background-color:#D48F31;
+#filter-button {
+    margin-left: 30px;
+    background: #D48F31;
     border: 4px solid black;
+    transition: background-color .2s;
+}
+
+#filter-button.active{
+    background: #8f8f8f;
+}
+
+#info-button {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: transparent;
+    border-radius: 50%;
+    transition: background .2s;
+    fill:#D48F31;
+}
+
+#info-button.active {
+    fill: #999;
 }
 
 #left-buttons{
@@ -74,7 +97,7 @@ button{
     background: rgba(0,0,0,0.4);
 }
 
-.info-popup {
+.filter-popup {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -86,4 +109,148 @@ button{
     box-shadow: 0 0 20px rgba(0,0,0,0.3);
 
     z-index: 1000;
+}
+
+/* Base popup styles */
+.info-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #D48F31; /* Orange background */
+    width: 40vw;
+    height: 60vh;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    z-index: 1000;
+    border: 4px solid black;
+    
+    /* Layout styling */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box; /* Prevents padding from breaking width/height */
+}
+
+/* White Title Box */
+.info-popup-title {
+    position: relative; /* Anchor point for the absolute positioned 'X' button */
+    background-color: white;
+    /* border: 4px solid black; */
+    border-radius: 20px;
+    margin-bottom: 10px;
+    width: 25vw; /* Slightly increased so text fits without breaking */
+    height: 8vh;
+    
+    /* Center the "About Curia" text perfectly */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Ensure the h2 tag doesn't introduce unwanted default margins */
+.info-popup-title h2 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* Top Right Close Button */
+.info-close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Text Container */
+.info-popup-text {
+    background-color: white;
+    border-radius: 20px;
+    /* border: 4px solid black; */
+    font-size: 20px;
+    width: 100%; /* Spans full width relative to parent padding */
+    height: 43vh;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto; /* Adds scrollbar if text ever overflows */
+}
+
+.underline{
+    text-decoration: underline;
+}
+
+.page {
+    display: flex;
+    height: calc(100vh - 90px); /* full height below header */
+}
+
+.page {
+    display: flex;
+    height: calc(100vh - 90px);
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.filter-panel {
+    width: 20vw;
+    height: 100%;
+    background: #D48F31;
+    border-left: 2px solid #292626;
+    box-sizing: border-box;
+}
+
+.filter-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0;
+}
+
+.filter-list li {
+    margin: 6px 0;
+}
+
+.state-picker {
+    margin-left: 18px;
+    margin-top: 8px;
+}
+
+.state-picker input[type="text"] {
+    width: 90%;
+    padding: 6px;
+    margin-bottom: 8px;
+}
+
+.state-list {
+    max-height: 180px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.filter-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+    cursor: pointer;
+}
+
+.filter-group{
+    background-color:white;
+    border-radius:15px;
+    padding:20px;
+    margin:5px;
 }

@@ -1,5 +1,19 @@
-function Header({ showTextarea }) {
+function Header({ showTextarea, showFilter, setShowFilter }) {
     const [showPopup, setShowPopup] = React.useState(false);
+
+    // listen for the Escape key to close the info popup
+    React.useEffect(() => {
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") {
+                setShowPopup(false);
+            }
+        };
+        if (showPopup) { window.addEventListener("keydown", handleKeyDown); }
+        // clean up the listener when popup closes or component unmounts
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [showPopup]); // rerun effect when showPopup state changes
 
     return (
         <>
@@ -14,11 +28,17 @@ function Header({ showTextarea }) {
                             e.target.style.height = "auto";
                             e.target.style.height = `${e.target.scrollHeight}px`;
                         }}
+                        onKeyDown={(event) => {
+                            if (event.key === "Enter" && !event.shiftKey) {
+                                event.preventDefault();
+                                window.location.href = `results.html?query=${encodeURIComponent(event.target.value)}`;
+                            }
+                        }}
                     />
                 )}
                 <div id="left-buttons">
                     <button
-                        className="header-button"
+                        className={`header-button ${showPopup ? "active" : ""}`}
                         id = "info-button"
                         onClick={() => setShowPopup(true)}
                     >
@@ -27,9 +47,9 @@ function Header({ showTextarea }) {
                             width="24"
                             height="24"
                             viewBox="0 0 24 24"
-                            fill="#D48F31"
+                            fill="${showPopup ? '#999' : '#D48F31'}"
                             stroke="currentColor"
-                            strokeWidth="2"
+                            strokeWidth="1.7"
                             strokeLinecap="round"
                             strokeLinejoin="round"
                             className="lucide lucide-circle-question-mark"
@@ -40,7 +60,11 @@ function Header({ showTextarea }) {
                         </svg>
                     </button>
 
-                    <button className="header-button" id = "filter-button">
+                    <button
+                        className={`header-button ${showFilter ? "active" : ""}`}
+                        id="filter-button"
+                        onClick={() => { setShowFilter(!showFilter) }}
+                    >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="24"
@@ -48,7 +72,7 @@ function Header({ showTextarea }) {
                             viewBox="0 0 24 24"
                             fill="#D48F31"
                             stroke="currentColor"
-                            strokeWidth="2"
+                            strokeWidth="1.7"
                             strokeLinecap="round"
                             strokeLinejoin="round"
                             className="lucide lucide-sliders-horizontal"
@@ -74,18 +98,25 @@ function Header({ showTextarea }) {
                     onClick={() => setShowPopup(false)}
                 />
                 <div className="info-popup">
-                    <h2>About Curia</h2>
-                    <p>
-                        Curia is a legal research tool that allows users to search for case law and legal documents. 
-                        Simply type in your query and press Enter to discover relevant cases.
-                    </p>
-                    <p>
-                        Use the filter button to refine your search results based on various criteria.
-                    </p>
-
-                    <button onClick={() => setShowPopup(false)}>
-                        Close
+                <div className="info-popup-header"> 
+                    <div className="info-popup-title">
+                        <h2>About Curia</h2>
+                    </div>
+                    <button className="info-close-button" onClick={() => setShowPopup(false)}>
+                        X
                     </button>
+                </div>
+                    <div className = "info-popup-text">
+                        <p>
+                            Curia is a legal research tool that helps you discover cases like an llm.
+                            <br></br><br></br> Unlike an llm, Curia 
+                            <span className="underline"> does not hallucinate.</span>
+                            <br></br><br></br> Use regular language to find real cases relevant to your query.
+                        </p>
+                        <p> 
+                            Refine your search results with the filter button.
+                        </p>
+                    </div>
                 </div>
                 </>
             )}

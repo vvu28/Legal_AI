@@ -1,6 +1,7 @@
 function App() {
     const [results, setResults] = React.useState([]);
     const [loading, setLoading] = React.useState(true);
+    const [showFilter, setShowFilter] = React.useState(false);
 
     React.useEffect(() => {
         const params = new URLSearchParams(window.location.search);
@@ -24,16 +25,27 @@ function App() {
 
     return (
         <>
-            <Header showTextarea />
-            {loading ? (
-                <p>Loading...</p>
-            ) : (
-                <ul>
-                    {results.map((doc, i) => (
-                        <li key={i}>{doc.content}</li>
-                    ))}
-                </ul>
-            )}
+            <Header 
+                showTextarea
+                showFilter={showFilter}
+                setShowFilter={setShowFilter} 
+            />
+            <div className="page">
+                <main className="content">
+                    {loading ? (
+                        <p>Loading...</p>
+                    ) : (
+                        <ul>
+                            {results.map((doc, i) => (
+                                <li key={i}>{doc.content}</li>
+                            ))}
+                        </ul>
+                    )}
+                </main>
+                {showFilter && (
+                    <Filters />
+                )}
+            </div>
         </>
     );
 }

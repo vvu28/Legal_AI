@@ -4,28 +4,40 @@ function enterQuery(query) {
 }
 
 function App() {
+    const [showFilter, setShowFilter] = React.useState(false);
+
     return (
         <>
-            <Header />
-            <main>
-                <h1 className="title">curia</h1>
+            <Header
+                showFilter={showFilter}
+                setShowFilter={setShowFilter}
+            />
 
-                <textarea
-                    className="inbox"
-                    placeholder="discover a case"
-                    rows="2"
-                    onInput={(e) => {
-                        e.target.style.height = "auto";
-                        e.target.style.height = `${e.target.scrollHeight}px`;
-                    }}
-                    onKeyDown={(event) => {
-                        if (event.key === "Enter" && !event.shiftKey) {
-                            event.preventDefault();
-                            enterQuery(event.target.value);
-                        }
-                    }}
-                />
-            </main>
+            <div className="page">
+                <main className="content">
+                    <h1 className="title">curia</h1>
+
+                    <textarea 
+                        className="inbox"
+                        placeholder="discover a case"
+                        rows="2"
+                        onInput={(e) => {
+                            e.target.style.height = "auto";
+                            e.target.style.height = `${e.target.scrollHeight}px`;
+                        }}
+                        onKeyDown={(event) => {
+                            if (event.key === "Enter" && !event.shiftKey) {
+                                event.preventDefault();
+                                enterQuery(event.target.value);
+                            }
+                        }} 
+                    />
+                </main>
+
+                {showFilter && (
+                    <Filters />
+                )}
+            </div>
         </>
     );
 }
